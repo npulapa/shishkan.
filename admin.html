@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Admin Dashboard</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(120deg, #84fab0, #8fd3f4);
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    margin-top: 40px;
+    color: white;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .admin-box {
+    background: white;
+    width: 400px;
+    margin-top: 30px;
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    color: #333;
+  }
+
+  input, select {
+    width: 90%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+  }
+
+  input[type="file"] {
+    border: none;
+  }
+
+  button {
+    margin-top: 20px;
+    background: #ff6b6b;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #ff4757;
+    transform: scale(1.1);
+  }
+
+  .uploaded {
+    margin-top: 30px;
+    background: #f0fff0;
+    padding: 15px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .uploaded h3 {
+    margin-top: 0;
+    color: #2ed573;
+  }
+
+  .file-item {
+    background: #dfe6e9;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  footer {
+    margin-top: auto;
+    color: white;
+    padding: 10px;
+    font-size: 13px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .emoji {
+    font-size: 24px;
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>🎓 Admin Dashboard</h1>
+
+  <div class="admin-box">
+    <h2>📤 Upload Study Material</h2>
+
+    <label for="year">Select Year:</label>
+    <select id="year">
+      <option value="1">🌱 1st Year</option>
+      <option value="2">📘 2nd Year</option>
+      <option value="3">💡 3rd Year</option>
+      <option value="4">🚀 4th Year</option>
+    </select>
+
+    <label for="subject">Subject Name:</label>
+    <input type="text" id="subject" placeholder="Enter subject name">
+
+    <label for="file">Choose File:</label>
+    <input type="file" id="file" accept=".pdf,.doc,.ppt,.txt">
+
+    <button onclick="uploadFile()">Upload 📚</button>
+  </div>
+
+  <div class="uploaded" id="uploadedSection">
+    <h3>✅ Uploaded Files</h3>
+    <div id="fileList"></div>
+  </div>
+
+  <footer>©️ 2025 Student Resource Hub | Made with 💖 by Admin</footer>
+
+<script>
+function uploadFile() {
+  const year = document.getElementById("year").value;
+  const subject = document.getElementById("subject").value.trim();
+  const fileInput = document.getElementById("file");
+  const file = fileInput.files[0];
+
+  if (!subject || !file) {
+    alert("⚠️ Please enter subject and choose a file!");
+    return;
+  }
+
+  // Simulate file upload
+  const fileList = document.getElementById("fileList");
+  const item = document.createElement("div");
+  item.classList.add("file-item");
+  item.innerHTML = `<span class="emoji">📘</span><strong>${subject}</strong> (${file.name}) - Uploaded for Year ${year}`;
+  fileList.appendChild(item);
+
+  // Clear fields
+  document.getElementById("subject").value = "";
+  fileInput.value = "";
+}
+</script>
+
+</body>
+</html>
